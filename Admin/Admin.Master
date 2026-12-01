@@ -1,0 +1,69 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.Master.cs" Inherits="CampusPulse.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+
+    <title>Admin — CampusPulse</title>
+
+    <!-- ✅ ADD CSS RIGHT HERE -->
+    <link href="~/Content/campuspulse.css" rel="stylesheet" runat="server" />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <asp:ContentPlaceHolder ID="head" runat="server"/>
+</head>
+<body>
+<form id="form1" runat="server">
+
+<!-- ADMIN NAV -->
+<nav class="cp-nav">
+  <a class="cp-nav-brand" href='<%: ResolveUrl("~/Admin/AdminDashboard.aspx") %>'>
+    <div class="cp-nav-logo" style="background:linear-gradient(135deg,var(--danger),var(--warning));">CP</div>
+    <span class="cp-nav-title">CampusPulse
+      <span style="font-size:0.68rem;background:var(--danger);color:white;padding:2px 8px;border-radius:99px;margin-left:6px;vertical-align:middle;">Admin</span>
+    </span>
+  </a>
+  <ul class="cp-nav-links">
+    <li><a href='<%: ResolveUrl("~/Admin/AdminDashboard.aspx") %>'   id="lnkAdminDash"       runat="server">Dashboard</a></li>
+    <li><a href='<%: ResolveUrl("~/Admin/ManageComplaints.aspx") %>' id="lnkManageComplaints" runat="server">Complaints</a></li>
+    <li><a href='<%: ResolveUrl("~/Admin/SystemAnalytics.aspx") %>'  id="lnkSysAnalytics"    runat="server">Analytics</a></li>
+    <li><a href='<%: ResolveUrl("~/UI/Dashboard.aspx") %>' style="color:var(--primary);">← Student View</a></li>
+  </ul>
+  <div class="cp-nav-user">
+    <div class="cp-avatar" style="background:linear-gradient(135deg,var(--danger),var(--warning));">A</div>
+    <span style="font-size:0.875rem;font-weight:600;color:var(--text2);">Admin</span>
+    <a href='<%: ResolveUrl("~/UI/Logout.aspx") %>' class="cp-btn cp-btn-secondary cp-btn-sm">Logout</a>
+  </div>
+</nav>
+
+<div class="cp-layout">
+  <!-- ADMIN SIDEBAR -->
+  <aside class="cp-sidebar">
+    <div class="cp-sidebar-section">
+      <span class="cp-sidebar-label">Admin Panel</span>
+      <a class="cp-sidebar-link" href='<%: ResolveUrl("~/Admin/AdminDashboard.aspx") %>'   id="sbAdminDash"       runat="server"><span class="icon">🏠</span> Dashboard</a>
+      <a class="cp-sidebar-link" href='<%: ResolveUrl("~/Admin/ManageComplaints.aspx") %>' id="sbManageComplaints" runat="server"><span class="icon">📢</span> Manage Complaints</a>
+      <a class="cp-sidebar-link" href='<%: ResolveUrl("~/Admin/SystemAnalytics.aspx") %>'  id="sbSysAnalytics"    runat="server"><span class="icon">📊</span> System Analytics</a>
+    </div>
+    <div class="cp-sidebar-section">
+      <span class="cp-sidebar-label">Navigation</span>
+      <a class="cp-sidebar-link" href='<%: ResolveUrl("~/UI/Dashboard.aspx") %>'><span class="icon">👤</span> Student View</a>
+      <a class="cp-sidebar-link" href='<%: ResolveUrl("~/UI/Logout.aspx") %>'><span class="icon">🚪</span> Logout</a>
+    </div>
+    <div style="display:none;">Niyati Dhandhukia | SY IT A | Roll: 31010924015</div>
+  </aside>
+
+  <!-- PAGE CONTENT -->
+  <main class="cp-main">
+    <asp:ContentPlaceHolder ID="MainContent" runat="server"/>
+    <div class="cp-credit">
+      CampusPulse Admin &middot; Niyati Dhandhukia &middot; SY IT A &middot; Roll No: 31010924015
+    </div>
+  </main>
+</div>
+
+</form>
+</body>
+</html>
