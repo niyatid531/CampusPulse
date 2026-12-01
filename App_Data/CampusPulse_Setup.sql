@@ -190,7 +190,7 @@ INSERT INTO Users(Username, Email, PasswordHash, FullName, Role, CreatedAt)
 VALUES(
     'admin',
     'admin@campuspulse.edu',
-    'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', -- 123 hashed (change in prod!)
+    'a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3', 
     'System Administrator',
     'Admin',
     GETDATE()
@@ -204,7 +204,7 @@ INSERT INTO Users(Username, Email, PasswordHash, FullName, Role, CreatedAt)
 VALUES(
     'demo',
     'demo.student@campuspulse.edu',
-    '3c59dc048e8850243be8079a5c74d079d6b2066e96c2a9a6c4f9f4e4c3e3bab0', -- student123 hashed
+    '3c59dc048e8850243be8079a5c74d079d6b2066e96c2a9a6c4f9f4e4c3e3bab0', 
     'demo student',
     'Student',
     GETDATE()
@@ -257,8 +257,4 @@ INSERT INTO Complaints(UserID, Category, Description, Severity, IsAnonymous, Sta
 GO
 
 PRINT 'CampusPulse database created successfully!';
-PRINT 'Admin login: username=admin, password=123';
-PRINT 'Student login: username=demo, password=student123';
-PRINT '';
-PRINT 'NOTE: Update passwords after first login!';
 GO
