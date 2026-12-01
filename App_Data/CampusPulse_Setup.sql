@@ -1,6 +1,6 @@
 -- ============================================================
 -- CampusPulse Database Setup Script
--- Niyati Dhandhukia | SY IT A | Roll: 31010924015
+-- Niyati Dhandhukia
 -- Run this in SQL Server Management Studio
 -- against (localdb)\MSSQLLocalDB
 -- ============================================================
@@ -9,8 +9,6 @@ USE master;
 GO
 
 IF EXISTS (SELECT name FROM sys.databases WHERE name = 'CampusPulseDB')
-    DROP DATABASE CampusPulseDB;
-GO
 
 CREATE DATABASE CampusPulseDB;
 GO
@@ -187,7 +185,6 @@ GO
 
 -- ============================================================
 -- SEED DATA — Admin User
--- Password: Admin@123 (SHA256 hashed)
 -- ============================================================
 INSERT INTO Users(Username, Email, PasswordHash, FullName, Role, CreatedAt)
 VALUES(
@@ -202,7 +199,6 @@ GO
 
 -- ============================================================
 -- SEED DATA — Sample Student
--- Password: student123 (SHA256 hashed)
 -- ============================================================
 INSERT INTO Users(Username, Email, PasswordHash, FullName, Role, CreatedAt)
 VALUES(
