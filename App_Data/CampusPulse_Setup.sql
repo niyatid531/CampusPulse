@@ -1,6 +1,5 @@
 -- ============================================================
 -- CampusPulse Database Setup Script
--- Niyati Dhandhukia
 -- Run this in SQL Server Management Studio
 -- against (localdb)\MSSQLLocalDB
 -- ============================================================
@@ -8,9 +7,10 @@
 USE master;
 GO
 
-IF EXISTS (SELECT name FROM sys.databases WHERE name = 'CampusPulseDB')
-
-CREATE DATABASE CampusPulseDB;
+IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = 'CampusPulseDB')
+BEGIN
+    CREATE DATABASE CampusPulseDB;
+END
 GO
 
 USE CampusPulseDB;
@@ -202,10 +202,10 @@ GO
 -- ============================================================
 INSERT INTO Users(Username, Email, PasswordHash, FullName, Role, CreatedAt)
 VALUES(
-    'niyati',
-    'niyati@campuspulse.edu',
+    'demo',
+    'demo.student@campuspulse.edu',
     '3c59dc048e8850243be8079a5c74d079d6b2066e96c2a9a6c4f9f4e4c3e3bab0', -- student123 hashed
-    'Niyati Dhandhukia',
+    'demo student',
     'Student',
     GETDATE()
 );
@@ -258,7 +258,7 @@ GO
 
 PRINT 'CampusPulse database created successfully!';
 PRINT 'Admin login: username=admin, password=123';
-PRINT 'Student login: username=niyati, password=student123';
+PRINT 'Student login: username=demo, password=student123';
 PRINT '';
 PRINT 'NOTE: Update passwords after first login!';
 GO
